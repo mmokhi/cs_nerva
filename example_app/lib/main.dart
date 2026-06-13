@@ -1,8 +1,8 @@
 import 'dart:core' as core;
 import 'dart:core';
 
-import 'package:cs_wownero/cs_wownero.dart';
-import 'package:cs_wownero_flutter_libs/cs_wownero_flutter_libs.dart';
+import 'package:cs_nerva/cs_nerva.dart';
+import 'package:cs_nerva_flutter_libs/cs_nerva_flutter_libs.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -38,7 +38,7 @@ class _ExampleAppState extends State<ExampleApp> {
   Future<void> initPlatformState() async {
     String? platformVersion;
     try {
-      platformVersion = await CsWowneroFlutterLibs().getPlatformVersion();
+      platformVersion = await CsNervaFlutterLibs().getPlatformVersion();
     } on PlatformException {
       platformVersion = 'Failed to get platform version.';
     }
@@ -60,7 +60,7 @@ class _ExampleAppState extends State<ExampleApp> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('cs_wownero example app'),
+        title: const Text('cs_nerva example app'),
         centerTitle: true,
       ),
       body: SafeArea(

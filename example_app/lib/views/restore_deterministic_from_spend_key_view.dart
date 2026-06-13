@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:cs_wownero/cs_wownero.dart';
+import 'package:cs_nerva/cs_nerva.dart';
 import 'package:flutter/material.dart';
 
 import '../util.dart';
@@ -43,7 +43,7 @@ class _RestoreDeterministicFromSpendKeyViewState
     );
 
     try {
-      final wallet = await WowneroWallet.restoreDeterministicWalletFromSpendKey(
+      final wallet = await NervaWallet.restoreDeterministicWalletFromSpendKey(
         path: path,
         password: password,
         spendKey: spendKeyController.text,

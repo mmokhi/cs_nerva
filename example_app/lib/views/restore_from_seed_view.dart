@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:cs_wownero/cs_wownero.dart';
+import 'package:cs_nerva/cs_nerva.dart';
 import 'package:flutter/material.dart';
 
 import '../util.dart';
@@ -20,7 +20,7 @@ class _RestoreFromSeedViewState extends State<RestoreFromSeedView> {
   final seedController = TextEditingController();
   final heightController = TextEditingController();
 
-  String _type = "wownero";
+  String _type = "nerva";
   bool _locked = false;
 
   Future<Wallet> restoreWallet(
@@ -40,7 +40,7 @@ class _RestoreFromSeedViewState extends State<RestoreFromSeedView> {
     );
 
     try {
-      final wallet = await WowneroWallet.restoreWalletFromSeed(
+      final wallet = await NervaWallet.restoreWalletFromSeed(
         path: path,
         password: password,
         seed: seedController.text,

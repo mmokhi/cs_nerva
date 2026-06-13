@@ -23,13 +23,18 @@ void main() async {
     }
     final moneroCHash = (result.stdout as String).trim();
 
-    if (moneroCHash != kMoneroCHash) {
+    // kMoneroCRef may be a branch (dev: track the tip) or a commit sha
+    // (release: reproducible). Only enforce an exact match when a sha is
+    // pinned -- a branch ref legitimately resolves to a moving HEAD.
+    final looksLikeSha = RegExp(r'^[0-9a-f]{7,40}$').hasMatch(kMoneroCRef);
+    if (looksLikeSha && !moneroCHash.startsWith(kMoneroCRef)) {
       throw Exception(
-        "Current monero_c hash does not match expected commit!",
+        "Current monero_c HEAD ($moneroCHash) does not match pinned "
+        "kMoneroCRef ($kMoneroCRef)!",
       );
     }
 
-    for (final coin in ["wownero"]) {
+    for (final coin in ["nerva"]) {
       await runAsync(
         "dart",
         [

@@ -3,7 +3,7 @@
 #
 
 list(APPEND FLUTTER_PLUGIN_LIST
-  cs_wownero_flutter_libs_windows
+  cs_nerva_flutter_libs_windows
 )
 
 list(APPEND FLUTTER_FFI_PLUGIN_LIST

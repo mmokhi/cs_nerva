@@ -1,8 +1,8 @@
 name: example_app
-description: "A cs_wownero Flutter example app"
-repository: https://github.com/cypherstack/cs_wownero
-homepage: https://github.com/cypherstack/cs_wownero
-issue_tracker: https://github.com/cypherstack/cs_wownero/issues
+description: "A cs_nerva Flutter example app"
+repository: https://github.com/mmokhi/cs_nerva
+homepage: https://github.com/mmokhi/cs_nerva
+issue_tracker: https://github.com/mmokhi/cs_nerva/issues
 publish_to: none
 
 version: 1.0.0+1
@@ -14,10 +14,10 @@ dependencies:
   flutter:
     sdk: flutter
   path_provider: ^2.1.4
-  cs_wownero:
-    path: ../cs_wownero
-  cs_wownero_flutter_libs:
-    path: ../cs_wownero_flutter_libs
+  cs_nerva:
+    path: ../cs_nerva
+  cs_nerva_flutter_libs:
+    path: ../cs_nerva_flutter_libs
 
 dev_dependencies:
   flutter_test:

@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math';
 
-import 'package:cs_wownero/cs_wownero.dart';
+import 'package:cs_nerva/cs_nerva.dart';
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -17,7 +17,7 @@ Future<String> pathForWalletDir({
   }
 
   final walletsDir = Directory(
-    '${root.path}${Platform.pathSeparator}cs_wownero_example_app${Platform.pathSeparator}wallets',
+    '${root.path}${Platform.pathSeparator}cs_nerva_example_app${Platform.pathSeparator}wallets',
   );
   final walletDire = Directory(
     '${walletsDir.path}${Platform.pathSeparator}$type${Platform.pathSeparator}$name',
@@ -69,7 +69,7 @@ Future<List<String>> loadWalletNames(String walletType) async {
 String formattedAmount(BigInt value, Type walletType) {
   final int decimalPlaces;
   switch (walletType) {
-    case const (WowneroWallet):
+    case const (NervaWallet):
       decimalPlaces = 11;
       break;
 

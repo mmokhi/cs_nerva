@@ -7,7 +7,7 @@ import '../util.dart';
 
 void main(List<String> args) async {
   const platforms = ["android", "ios", "macos", "linux", "windows"];
-  const coins = ["wownero"];
+  const coins = ["nerva"];
 
   if (args.length != 1) {
     throw ArgumentError(
@@ -104,17 +104,17 @@ void main(List<String> args) async {
       if (platform == "ios") {
         wowDylib = "$envMoneroCDir"
             "${Platform.pathSeparator}release"
-            "${Platform.pathSeparator}wownero"
+            "${Platform.pathSeparator}nerva"
             "${Platform.pathSeparator}${triple}_libwallet2_api_c.dylib";
       } else {
         wowDylib = "$envMoneroCDir"
             "${Platform.pathSeparator}release"
-            "${Platform.pathSeparator}wownero"
+            "${Platform.pathSeparator}nerva"
             "${Platform.pathSeparator}${triple}_libwallet2_api_c.dylib";
       }
 
       await createFramework(
-        frameworkName: "WowneroWallet",
+        frameworkName: "NervaWallet",
         pathToDylib: wowDylib,
         targetDirFrameworks: dir.path,
       );
@@ -151,16 +151,16 @@ void main(List<String> args) async {
         [
           "$envMoneroCDir"
               "${Platform.pathSeparator}release"
-              "${Platform.pathSeparator}wownero"
+              "${Platform.pathSeparator}nerva"
               "${Platform.pathSeparator}x86_64-w64-mingw32_libwallet2_api_c.dll",
           "${dir.path}"
-              "${Platform.pathSeparator}wownero_libwallet2_api_c.dll",
+              "${Platform.pathSeparator}nerva_libwallet2_api_c.dll",
         ],
       );
 
       final sspPath = "$envMoneroCDir"
           "${Platform.pathSeparator}release"
-          "${Platform.pathSeparator}wownero"
+          "${Platform.pathSeparator}nerva"
           "${Platform.pathSeparator}x86_64-w64-mingw32_libssp-0.dll";
 
       if (File("$sspPath.xz").existsSync()) {
@@ -177,7 +177,7 @@ void main(List<String> args) async {
 
       final pThreadPath = "$envMoneroCDir"
           "${Platform.pathSeparator}release"
-          "${Platform.pathSeparator}wownero"
+          "${Platform.pathSeparator}nerva"
           "${Platform.pathSeparator}x86_64-w64-mingw32_libwinpthread-1.dll";
 
       if (File("$pThreadPath.xz").existsSync()) {

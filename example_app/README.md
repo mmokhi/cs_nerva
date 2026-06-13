@@ -1,2 +1,2 @@
 # example_app
-A [`cs_wownero`](https://pub.dev/packages/cs_wownero) Flutter example app.
+A [`cs_nerva`](https://pub.dev/packages/cs_nerva) Flutter example app.

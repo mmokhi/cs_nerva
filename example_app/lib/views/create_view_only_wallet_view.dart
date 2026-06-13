@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:cs_wownero/cs_wownero.dart';
+import 'package:cs_nerva/cs_nerva.dart';
 import 'package:flutter/material.dart';
 
 import '../util.dart';
@@ -28,19 +28,19 @@ class _CreateViewOnlyWalletViewState extends State<CreateViewOnlyWalletView> {
     String name,
     String password,
   ) async {
-    final existing = await loadWalletNames("wownero");
+    final existing = await loadWalletNames("nerva");
     if (existing.contains(name)) {
       throw Exception("Wallet with name: \"$name\" already exists");
     }
 
     final path = await pathForWallet(
       name: name,
-      type: "wownero",
+      type: "nerva",
       createIfNotExists: true,
     );
 
     try {
-      final wallet = await WowneroWallet.createViewOnlyWallet(
+      final wallet = await NervaWallet.createViewOnlyWallet(
         path: path,
         password: password,
         viewKey: viewKeyController.text,
@@ -55,7 +55,7 @@ class _CreateViewOnlyWalletViewState extends State<CreateViewOnlyWalletView> {
       // delete dir on failure
       final dir = await pathForWalletDir(
         name: nameController.text,
-        type: "wownero",
+        type: "nerva",
         createIfNotExists: true,
       );
       Directory(dir).deleteSync(recursive: true);

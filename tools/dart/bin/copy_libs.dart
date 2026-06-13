@@ -16,7 +16,7 @@ Future<void> _copyCompiledToFinalLocations(Directory compiledLibsDir) async {
   }
 
   final libsPackagePrefix =
-      "$envProjectDir${Platform.pathSeparator}cs_wownero_flutter_libs";
+      "$envProjectDir${Platform.pathSeparator}cs_nerva_flutter_libs";
 
   // Android
   for (final arch in ["armeabi-v7a", "arm64-v8a", "x86_64"]) {
@@ -36,6 +36,7 @@ Future<void> _copyCompiledToFinalLocations(Directory compiledLibsDir) async {
         "${Platform.pathSeparator}$arch",
       );
       await runAsync("rm", ["-rf", libsDir.path]);
+      await runAsync("mkdir", ["-p", libsDir.parent.path]);
       await runAsync("cp", ["-r", compiled.path, libsDir.path]);
       l("Copied android $arch libs.");
     } else {
@@ -57,6 +58,7 @@ Future<void> _copyCompiledToFinalLocations(Directory compiledLibsDir) async {
         "${Platform.pathSeparator}Frameworks",
       );
       await runAsync("rm", ["-rf", libsDir.path]);
+      await runAsync("mkdir", ["-p", libsDir.parent.path]);
       await runAsync("rsync", ["-a", compiled.path, libsDir.parent.path]);
       l("Copied $os libs.");
     } else {
@@ -77,6 +79,7 @@ Future<void> _copyCompiledToFinalLocations(Directory compiledLibsDir) async {
         "${Platform.pathSeparator}lib",
       );
       await runAsync("rm", ["-rf", libsDir.path]);
+      await runAsync("mkdir", ["-p", libsDir.parent.path]);
       await runAsync("cp", ["-r", compiled.path, libsDir.path]);
       l("Copied $os libs.");
     } else {

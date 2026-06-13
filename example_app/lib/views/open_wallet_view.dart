@@ -1,4 +1,4 @@
-import 'package:cs_wownero/cs_wownero.dart';
+import 'package:cs_nerva/cs_nerva.dart';
 import 'package:flutter/material.dart';
 
 import '../util.dart';
@@ -14,11 +14,11 @@ class OpenWalletView extends StatefulWidget {
 class _OpenWalletViewState extends State<OpenWalletView> {
   Future<List<String>> getAll() async {
     final monero = await loadWalletNames("monero");
-    final wownero = await loadWalletNames("wownero");
+    final nerva = await loadWalletNames("nerva");
 
     return monero.map((e) => "Monero:  $e").toList()
       ..addAll(
-        wownero.map((e) => "Wownero: $e"),
+        nerva.map((e) => "Nerva: $e"),
       );
   }
 
@@ -64,7 +64,7 @@ class _OpenWalletViewState extends State<OpenWalletView> {
                         if (names![index].startsWith("Mon")) {
                           type = "monero";
                         } else {
-                          type = "wownero";
+                          type = "nerva";
                         }
                         showAdaptiveDialog<void>(
                           context: context,
@@ -105,8 +105,8 @@ class _OpenWalletDialogState extends State<OpenWalletDialog> {
       type: type,
       createIfNotExists: false,
     );
-    final daemonAddress = "wownero.stackwallet.com:34568";
-    final wallet = await WowneroWallet.loadWallet(
+    final daemonAddress = "nerva.stackwallet.com:34568";
+    final wallet = await NervaWallet.loadWallet(
       path: path,
       password: pw,
     );

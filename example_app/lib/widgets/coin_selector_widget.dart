@@ -4,9 +4,9 @@ class CoinSelectorWidget extends StatefulWidget {
   const CoinSelectorWidget({
     super.key,
     this.onChanged,
-    this.initialValue = "wownero",
+    this.initialValue = "nerva",
     this.child,
-  }) : assert(initialValue == "wownero");
+  }) : assert(initialValue == "nerva");
 
   final void Function(String)? onChanged;
   final String initialValue;
@@ -33,8 +33,8 @@ class _CoinSelectorWidgetState extends State<CoinSelectorWidget> {
         SegmentedButton<String>(
           segments: const <ButtonSegment<String>>[
             ButtonSegment<String>(
-              value: "wownero",
-              label: Text("Wownero"),
+              value: "nerva",
+              label: Text("Nerva"),
             ),
           ],
           selected: {_type},

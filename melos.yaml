@@ -1,18 +1,18 @@
-name: cs_wownero
-repository: https://github.com/cypherstack/cs_wownero
+name: cs_nerva
+repository: https://github.com/mmokhi/cs_nerva
 
 packages:
-  - "cs_wownero"
-  - "cs_wownero_flutter_libs"
-  - "cs_wownero_flutter_libs_android"
-  - "cs_wownero_flutter_libs_android_x86_64"
-  - "cs_wownero_flutter_libs_android_arm64_v8a"
-  - "cs_wownero_flutter_libs_android_armeabi_v7a"
-  - "cs_wownero_flutter_libs_ios"
-  - "cs_wownero_flutter_libs_linux"
-  - "cs_wownero_flutter_libs_macos"
-  - "cs_wownero_flutter_libs_platform_interface"
-  - "cs_wownero_flutter_libs_windows"
+  - "cs_nerva"
+  - "cs_nerva_flutter_libs"
+  - "cs_nerva_flutter_libs_android"
+  - "cs_nerva_flutter_libs_android_x86_64"
+  - "cs_nerva_flutter_libs_android_arm64_v8a"
+  - "cs_nerva_flutter_libs_android_armeabi_v7a"
+  - "cs_nerva_flutter_libs_ios"
+  - "cs_nerva_flutter_libs_linux"
+  - "cs_nerva_flutter_libs_macos"
+  - "cs_nerva_flutter_libs_platform_interface"
+  - "cs_nerva_flutter_libs_windows"
   - "example_app"
 
 command:

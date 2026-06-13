@@ -1,0 +1,11 @@
+name: FfiNervaC
+description: monero_c nerva bindings
+output: "../../cs_nerva/lib/src/ffi_bindings/generated_bindings_nerva.g.dart"
+headers:
+  entry-points:
+    - "../../build/monero_c/nerva_libwallet2_api_c/src/main/cpp/wallet2_api_c.h"
+
+exclude-all-by-default: true
+functions:
+  include:
+    - "NERVA_.+"

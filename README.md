@@ -1,12 +1,12 @@
-# `cs_wownero`
+# `cs_nerva`
 [![melos](https://img.shields.io/badge/maintained%20with-melos-f700ff.svg?style=flat-square)](https://github.com/invertase/melos)
 
 A [Melos](https://github.com/invertase/melos) monorepo for the
-[`cs_wownero` package](https://pub.dev/packages/cs_wownero), 
-the [`cs_wownero_flutter_libs` package](https://pub.dev/packages/cs_wownero), and their dependencies.
+[`cs_nerva` package](https://pub.dev/packages/cs_nerva), 
+the [`cs_nerva_flutter_libs` package](https://pub.dev/packages/cs_nerva), and their dependencies.
 
 # About
-- A simplified Flutter/Dart Wownero wallet library. Fork of cs_monero
+- A simplified Flutter/Dart Nerva wallet library. Fork of cs_monero
 - Depends on https://github.com/MrCyjaneK/monero_c/
 - Abstracts the wallet2 spaghetti.
 - Refactored and organized version of flutter_libmonero based on
@@ -17,13 +17,13 @@ the [`cs_wownero_flutter_libs` package](https://pub.dev/packages/cs_wownero), an
 run `melos bootstrap` (or `melos bs`) in this root directory to get started.
 
 ## Build libraries from source (optional but recommended)
-By default, `cs_wownero_flutter_libs` will automatically include and download the
+By default, `cs_nerva_flutter_libs` will automatically include and download the
 appropriate platform-specific binaries when you run `flutter pub get`.  Use
 these at your own risk.  For windows building see building notes before 
 proceeding.  To build the libraries yourself:
 
-1. Add this repo as a git submodule to your project and add `cs_wownero`and 
-   `cs_wownero_flutter_libs` to your pubspec.yaml as relative/path dependencies.
+1. Add this repo as a git submodule to your project and add `cs_nerva`and 
+   `cs_nerva_flutter_libs` to your pubspec.yaml as relative/path dependencies.
 2. Install [Melos](https://pub.dev/packages/melos)
    (`dart pub global activate melos`) and run `melos bootstrap` (or `melos bs`).
 3. Build the platform you want using one of the following commands:

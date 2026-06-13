@@ -5,10 +5,10 @@
 import FlutterMacOS
 import Foundation
 
-import cs_wownero_flutter_libs_macos
+import cs_nerva_flutter_libs_macos
 import path_provider_foundation
 
 func RegisterGeneratedPlugins(registry: FlutterPluginRegistry) {
-  CsWowneroFlutterLibsMacosPlugin.register(with: registry.registrar(forPlugin: "CsWowneroFlutterLibsMacosPlugin"))
+  CsNervaFlutterLibsMacosPlugin.register(with: registry.registrar(forPlugin: "CsNervaFlutterLibsMacosPlugin"))
   PathProviderPlugin.register(with: registry.registrar(forPlugin: "PathProviderPlugin"))
 }

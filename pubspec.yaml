@@ -1,4 +1,4 @@
-name: cs_wownero_workspace
+name: cs_nerva_workspace
 
 environment:
   sdk: ^3.5.3

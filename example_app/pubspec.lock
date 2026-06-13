@@ -41,80 +41,80 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.19.1"
-  cs_wownero:
+  cs_nerva:
     dependency: "direct main"
     description:
-      path: "../cs_wownero"
+      path: "../cs_nerva"
       relative: true
     source: path
     version: "1.2.0"
-  cs_wownero_flutter_libs:
+  cs_nerva_flutter_libs:
     dependency: "direct main"
     description:
-      path: "../cs_wownero_flutter_libs"
+      path: "../cs_nerva_flutter_libs"
       relative: true
     source: path
     version: "1.1.2"
-  cs_wownero_flutter_libs_android:
+  cs_nerva_flutter_libs_android:
     dependency: "direct overridden"
     description:
-      path: "../cs_wownero_flutter_libs_android"
+      path: "../cs_nerva_flutter_libs_android"
       relative: true
     source: path
     version: "1.1.0"
-  cs_wownero_flutter_libs_android_arm64_v8a:
+  cs_nerva_flutter_libs_android_arm64_v8a:
     dependency: "direct overridden"
     description:
-      path: "../cs_wownero_flutter_libs_android_arm64_v8a"
+      path: "../cs_nerva_flutter_libs_android_arm64_v8a"
       relative: true
     source: path
     version: "1.1.0"
-  cs_wownero_flutter_libs_android_armeabi_v7a:
+  cs_nerva_flutter_libs_android_armeabi_v7a:
     dependency: "direct overridden"
     description:
-      path: "../cs_wownero_flutter_libs_android_armeabi_v7a"
+      path: "../cs_nerva_flutter_libs_android_armeabi_v7a"
       relative: true
     source: path
     version: "1.1.0"
-  cs_wownero_flutter_libs_android_x86_64:
+  cs_nerva_flutter_libs_android_x86_64:
     dependency: "direct overridden"
     description:
-      path: "../cs_wownero_flutter_libs_android_x86_64"
+      path: "../cs_nerva_flutter_libs_android_x86_64"
       relative: true
     source: path
     version: "1.1.0"
-  cs_wownero_flutter_libs_ios:
+  cs_nerva_flutter_libs_ios:
     dependency: "direct overridden"
     description:
-      path: "../cs_wownero_flutter_libs_ios"
+      path: "../cs_nerva_flutter_libs_ios"
       relative: true
     source: path
     version: "1.1.2"
-  cs_wownero_flutter_libs_linux:
+  cs_nerva_flutter_libs_linux:
     dependency: "direct overridden"
     description:
-      path: "../cs_wownero_flutter_libs_linux"
+      path: "../cs_nerva_flutter_libs_linux"
       relative: true
     source: path
     version: "1.1.0"
-  cs_wownero_flutter_libs_macos:
+  cs_nerva_flutter_libs_macos:
     dependency: "direct overridden"
     description:
-      path: "../cs_wownero_flutter_libs_macos"
+      path: "../cs_nerva_flutter_libs_macos"
       relative: true
     source: path
     version: "1.1.1"
-  cs_wownero_flutter_libs_platform_interface:
+  cs_nerva_flutter_libs_platform_interface:
     dependency: "direct overridden"
     description:
-      path: "../cs_wownero_flutter_libs_platform_interface"
+      path: "../cs_nerva_flutter_libs_platform_interface"
       relative: true
     source: path
     version: "1.0.0"
-  cs_wownero_flutter_libs_windows:
+  cs_nerva_flutter_libs_windows:
     dependency: "direct overridden"
     description:
-      path: "../cs_wownero_flutter_libs_windows"
+      path: "../cs_nerva_flutter_libs_windows"
       relative: true
     source: path
     version: "1.1.0"

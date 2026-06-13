@@ -1,0 +1,20 @@
+name: cs_nerva_flutter_libs_platform_interface
+description: A common platform interface for cs_nerva_flutter_libs
+version: 1.0.0
+repository: https://github.com/mmokhi/cs_nerva
+homepage: https://github.com/mmokhi/cs_nerva
+issue_tracker: https://github.com/mmokhi/cs_nerva/issues
+
+environment:
+  sdk: ">=3.5.3 <4.0.0"
+  flutter: ">=3.24.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  plugin_platform_interface: ^2.0.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0

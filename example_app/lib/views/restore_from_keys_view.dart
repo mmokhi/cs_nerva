@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:cs_wownero/cs_wownero.dart';
+import 'package:cs_nerva/cs_nerva.dart';
 import 'package:flutter/material.dart';
 
 import '../util.dart';
@@ -43,7 +43,7 @@ class _RestoreFromKeysViewState extends State<RestoreFromKeysView> {
     );
 
     try {
-      final wallet = await WowneroWallet.restoreWalletFromKeys(
+      final wallet = await NervaWallet.restoreWalletFromKeys(
         path: path,
         password: password,
         viewKey: viewKeyController.text,

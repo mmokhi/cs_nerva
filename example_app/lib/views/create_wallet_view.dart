@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:cs_wownero/cs_wownero.dart';
+import 'package:cs_nerva/cs_nerva.dart';
 import 'package:flutter/material.dart';
 
 import '../util.dart';
@@ -17,10 +17,10 @@ class _CreateWalletViewState extends State<CreateWalletView> {
   final nameController = TextEditingController();
   final pwController = TextEditingController();
 
-  String _type = "wownero";
+  String _type = "nerva";
   bool _locked = false;
 
-  WowneroSeedType? _selectedWowType;
+  NervaSeedType? _selectedWowType;
 
   Future<Wallet> createWallet(String type, String name, String password) async {
     final existing = await loadWalletNames(type);
@@ -35,7 +35,7 @@ class _CreateWalletViewState extends State<CreateWalletView> {
     );
 
     try {
-      final wallet = await WowneroWallet.create(
+      final wallet = await NervaWallet.create(
         path: path,
         password: password,
         seedType: _selectedWowType!,
@@ -127,7 +127,7 @@ class _CreateWalletViewState extends State<CreateWalletView> {
                       isExpanded: true,
                       value: _selectedWowType,
                       items: [
-                        ...WowneroSeedType.values.map(
+                        ...NervaSeedType.values.map(
                           (e) => DropdownMenuItem(
                             value: e,
                             child: Padding(
@@ -139,7 +139,7 @@ class _CreateWalletViewState extends State<CreateWalletView> {
                       ],
                       onChanged: (value) {
                         setState(() {
-                          if (value is WowneroSeedType) {
+                          if (value is NervaSeedType) {
                             _selectedWowType = value;
                           }
                         });
