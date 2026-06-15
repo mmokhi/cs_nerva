@@ -1,0 +1,122 @@
+name: wrap apple frameworks (ios + macos)
+
+# Wraps the prebuilt nerva .dylib (from monero_c's green apple build, staged
+# in-repo under _apple_dylibs/) into NervaWallet.framework for iOS (flat) and
+# macOS (versioned), matching cs_wownero's committed framework shapes. Uses
+# only the runner's Xcode tools (lipo + install_name_tool) -- no rebuild, no
+# cross-repo download, no secrets. Output is uploaded as a tarball artifact
+# (tar preserves the macOS Versions/ symlinks) to be committed into
+# cs_nerva_flutter_libs_ios / _macos.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [nerva]
+    paths:
+      - "_apple_dylibs/**"
+      - ".github/workflows/wrap-apple-frameworks.yaml"
+
+jobs:
+  wrap:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Wrap iOS (flat) + macOS (versioned) frameworks
+        run: |
+          set -euxo pipefail
+          NAME=NervaWallet
+          OUT=_frameworks
+          rm -rf "$OUT"; mkdir -p "$OUT/ios" "$OUT/macos"
+
+          # ---------- iOS: flat framework ----------
+          FW="$OUT/ios/$NAME.framework"
+          mkdir -p "$FW"
+          lipo -create "_apple_dylibs/ios/libnerva_wallet2_api_c.dylib" -output "$FW/$NAME"
+          install_name_tool -id "@rpath/$NAME.framework/$NAME" "$FW/$NAME"
+          cat > "$FW/Info.plist" <<'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+              <dict>
+                  <key>CFBundleDevelopmentRegion</key>
+                  <string>en</string>
+                  <key>CFBundleExecutable</key>
+                  <string>NervaWallet</string>
+                  <key>CFBundleIdentifier</key>
+                  <string>com.cypherstack.NervaWallet</string>
+                  <key>CFBundleInfoDictionaryVersion</key>
+                  <string>6.0</string>
+                  <key>CFBundleName</key>
+                  <string>NervaWallet</string>
+                  <key>CFBundlePackageType</key>
+                  <string>FMWK</string>
+                  <key>CFBundleShortVersionString</key>
+                  <string>1.0</string>
+                  <key>CFBundleSupportedPlatforms</key>
+                  <array>
+                      <string>iPhoneOS</string>
+                  </array>
+                  <key>CFBundleVersion</key>
+                  <string>1.0.0</string>
+                  <key>MinimumOSVersion</key>
+                  <string>12.0</string>
+                  <key>UIDeviceFamily</key>
+                  <array>
+                      <integer>1</integer>
+                      <integer>2</integer>
+                  </array>
+                  <key>UIRequiredDeviceCapabilities</key>
+                  <array>
+                      <string>arm64</string>
+                  </array>
+              </dict>
+          </plist>
+          PLIST
+
+          # ---------- macOS: versioned framework ----------
+          FW="$OUT/macos/$NAME.framework"
+          mkdir -p "$FW/Versions/A/Resources"
+          lipo -create "_apple_dylibs/macos/libnerva_wallet2_api_c.dylib" -output "$FW/Versions/A/$NAME"
+          install_name_tool -id "@rpath/$NAME.framework/Versions/A/$NAME" "$FW/Versions/A/$NAME"
+          cat > "$FW/Versions/A/Resources/Info.plist" <<'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+              <key>CFBundleDevelopmentRegion</key>
+              <string>en</string>
+              <key>CFBundleExecutable</key>
+              <string>NervaWallet</string>
+              <key>CFBundleIdentifier</key>
+              <string>com.cypherstack.NervaWallet</string>
+              <key>CFBundleInfoDictionaryVersion</key>
+              <string>6.0</string>
+              <key>CFBundleName</key>
+              <string>NervaWallet</string>
+              <key>CFBundlePackageType</key>
+              <string>FMWK</string>
+              <key>CFBundleShortVersionString</key>
+              <string>1.0</string>
+              <key>CFBundleVersion</key>
+              <string>1.0.0</string>
+          </dict>
+          </plist>
+          PLIST
+          ( cd "$FW/Versions" && ln -s A Current )
+          ( cd "$FW" && ln -s Versions/Current/"$NAME" "$NAME" && ln -s Versions/Current/Resources Resources )
+
+          echo "=== resulting structures ==="
+          find "$OUT" | sort
+          echo "=== verify install_names ==="
+          otool -D "$OUT/ios/$NAME.framework/$NAME"
+          otool -D "$OUT/macos/$NAME.framework/Versions/A/$NAME"
+
+      - name: Tar frameworks (preserve symlinks)
+        run: tar -czf nerva-apple-frameworks.tar.gz -C _frameworks .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nerva-apple-frameworks
+          path: nerva-apple-frameworks.tar.gz
+          if-no-files-found: error
